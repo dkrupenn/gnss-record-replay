@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 470" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="aAC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+    <marker id="aDC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aRF" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f6feb"/></marker>
+    <style>
+      .box  { fill: #f8fafc; stroke: #334155; stroke-width: 1.5; }
+      .bus  { fill: #fef2f2; stroke: #b91c1c; stroke-width: 1.8; }
+      .t    { font-size: 13.5px; font-weight: 600; fill: #0f172a; }
+      .s    { font-size: 11px; fill: #475569; }
+      .c    { font-size: 10.5px; fill: #64748b; font-style: italic; }
+      .ac   { stroke: #6b7280; stroke-width: 2.2; fill: none; marker-end: url(#aAC); }
+      .dc   { stroke: #dc2626; stroke-width: 2.2; fill: none; marker-end: url(#aDC); }
+      .rf   { stroke: #1f6feb; stroke-width: 2.2; fill: none; marker-end: url(#aRF); }
+      .sec  { font-size: 12px; font-weight: 700; fill: #94a3b8; letter-spacing: 1px; }
+      .warn { font-size: 11.5px; fill: #b91c1c; font-weight: 600; }
+    </style>
+  </defs>
+  <rect width="1080" height="470" fill="#ffffff"/>
+
+  <text x="20" y="26" class="sec">INPUT A · MAINS</text>
+  <text x="20" y="146" class="sec">INPUT B · VEHICLE</text>
+  <text x="690" y="26" class="sec">LOADS</text>
+
+  <!-- input A -->
+  <rect x="20" y="40" width="135" height="56" rx="8" class="box"/>
+  <text x="87" y="64" class="t" text-anchor="middle">Power cord</text>
+  <text x="87" y="81" class="s" text-anchor="middle">P9 · 110 V AC</text>
+  <rect x="180" y="40" width="135" height="56" rx="8" class="box"/>
+  <text x="247" y="64" class="t" text-anchor="middle">Panel inlet</text>
+  <text x="247" y="81" class="s" text-anchor="middle">P11 · IEC C14</text>
+  <rect x="340" y="36" width="140" height="64" rx="8" class="box"/>
+  <text x="410" y="60" class="t" text-anchor="middle">Power supply</text>
+  <text x="410" y="77" class="s" text-anchor="middle">P2 · 110 V AC → 12 V DC</text>
+  <text x="410" y="91" class="s" text-anchor="middle">300 W</text>
+  <path d="M155,68 L178,68" class="ac"/>
+  <path d="M315,68 L338,68" class="ac"/>
+  <path d="M480,68 L518,68" class="dc"/>
+  <text x="499" y="61" class="c" text-anchor="middle">12 V</text>
+
+  <!-- input B -->
+  <rect x="20" y="160" width="135" height="56" rx="8" class="box"/>
+  <text x="87" y="184" class="t" text-anchor="middle">Car 12 V socket</text>
+  <text x="87" y="201" class="s" text-anchor="middle">12–14.4 V</text>
+  <rect x="180" y="160" width="135" height="56" rx="8" class="box"/>
+  <text x="247" y="184" class="t" text-anchor="middle">Plug cable</text>
+  <text x="247" y="201" class="s" text-anchor="middle">P10 · 12 AWG, 10 ft</text>
+  <rect x="340" y="160" width="140" height="56" rx="8" class="box"/>
+  <text x="410" y="184" class="t" text-anchor="middle">2-pin connector</text>
+  <text x="410" y="201" class="s" text-anchor="middle">P8</text>
+  <path d="M155,188 L178,188" class="dc"/>
+  <path d="M315,188 L338,188" class="dc"/>
+  <path d="M480,188 L518,188" class="dc"/>
+  <text x="499" y="181" class="c" text-anchor="middle">12 V</text>
+
+  <text x="20" y="250" class="warn">⚠ Connect one input at a time:</text>
+  <text x="20" y="266" class="s">the splice block joins both 12 V inputs directly.</text>
+
+  <!-- P4 bus -->
+  <rect x="520" y="36" width="110" height="390" rx="8" class="bus"/>
+  <text x="575" y="62" class="t" text-anchor="middle">12 V bus</text>
+  <text x="575" y="79" class="s" text-anchor="middle">P4 · lever splice</text>
+  <text x="575" y="93" class="s" text-anchor="middle">2 in / 12 out</text>
+
+  <!-- loads column A -->
+  <rect x="690" y="40" width="160" height="52" rx="8" class="box"/>
+  <text x="770" y="62" class="t" text-anchor="middle">GPSDO</text>
+  <text x="770" y="79" class="s" text-anchor="middle">R2 · 12 V</text>
+
+  <rect x="690" y="112" width="160" height="52" rx="8" class="box"/>
+  <text x="770" y="134" class="t" text-anchor="middle">Distribution amp</text>
+  <text x="770" y="151" class="s" text-anchor="middle">R3 · FDIS-2 · 12 V</text>
+
+  <rect x="690" y="184" width="160" height="52" rx="8" class="box"/>
+  <text x="770" y="206" class="t" text-anchor="middle">Buck converter</text>
+  <text x="770" y="223" class="s" text-anchor="middle">P3 · 12 V → 5 V</text>
+
+  <rect x="690" y="256" width="160" height="52" rx="8" class="box"/>
+  <text x="770" y="278" class="t" text-anchor="middle">Step-up converter</text>
+  <text x="770" y="295" class="s" text-anchor="middle">P1 · 12 V → 20 V</text>
+
+  <rect x="690" y="328" width="160" height="52" rx="8" class="box"/>
+  <text x="770" y="350" class="t" text-anchor="middle">USB outlet</text>
+  <text x="770" y="367" class="s" text-anchor="middle">P7 · 12 V → USB</text>
+
+  <path d="M630,66 L688,66" class="dc"/>
+  <path d="M630,138 L688,138" class="dc"/>
+  <path d="M630,210 L688,210" class="dc"/>
+  <path d="M630,282 L688,282" class="dc"/>
+  <path d="M630,354 L688,354" class="dc"/>
+
+  <!-- loads column B -->
+  <rect x="895" y="184" width="170" height="52" rx="8" class="box"/>
+  <text x="980" y="206" class="t" text-anchor="middle">Bias tee, DC port</text>
+  <text x="980" y="223" class="s" text-anchor="middle">R5</text>
+  <path d="M850,210 L893,210" class="dc"/>
+  <text x="872" y="203" class="c" text-anchor="middle">5 V</text>
+  <text x="980" y="252" class="c" text-anchor="middle">5 V rides the coax</text>
+  <text x="980" y="265" class="c" text-anchor="middle">up to antenna R4</text>
+
+  <rect x="895" y="290" width="170" height="52" rx="8" class="box"/>
+  <text x="980" y="312" class="t" text-anchor="middle">USB hub, DC in</text>
+  <text x="980" y="329" class="s" text-anchor="middle">U4 · 20 V</text>
+  <path d="M850,282 L872,282 L872,316 L893,316" class="dc"/>
+  <text x="980" y="358" class="c" text-anchor="middle">via P5 splice + P6 pigtail;</text>
+  <text x="980" y="371" class="c" text-anchor="middle">the hub powers both</text>
+  <text x="980" y="384" class="c" text-anchor="middle">B200s over USB</text>
+
+  <!-- legend -->
+  <g transform="translate(20,450)">
+    <line x1="0" y1="0" x2="28" y2="0" stroke="#6b7280" stroke-width="2.2"/><text x="34" y="4" class="s">110 V AC</text>
+    <line x1="110" y1="0" x2="138" y2="0" stroke="#dc2626" stroke-width="2.2"/><text x="144" y="4" class="s">DC</text>
+  </g>
+</svg>

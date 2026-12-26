@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="aRF" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f6feb"/></marker>
+    <marker id="aREF" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+    <marker id="aPPS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker>
+    <marker id="aDC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .box  { fill: #f8fafc; stroke: #334155; stroke-width: 1.5; }
+      .sdr  { fill: #eef2ff; stroke: #334155; stroke-width: 1.5; }
+      .t    { font-size: 14px; font-weight: 600; fill: #0f172a; }
+      .s    { font-size: 11.5px; fill: #475569; }
+      .p    { font-size: 10.5px; fill: #334155; }
+      .c    { font-size: 10.5px; fill: #64748b; font-style: italic; }
+      .rf   { stroke: #1f6feb; stroke-width: 2.2; fill: none; marker-end: url(#aRF); }
+      .ref  { stroke: #d97706; stroke-width: 2; fill: none; marker-end: url(#aREF); }
+      .pps  { stroke: #15803d; stroke-width: 2; fill: none; stroke-dasharray: 6 4; marker-end: url(#aPPS); }
+      .dc   { stroke: #dc2626; stroke-width: 2; fill: none; marker-end: url(#aDC); }
+      .sec  { font-size: 12px; font-weight: 700; fill: #94a3b8; letter-spacing: 1px; }
+    </style>
+  </defs>
+  <rect width="960" height="560" fill="#ffffff"/>
+
+  <text x="20" y="28" class="sec">RF PATH</text>
+  <text x="20" y="345" class="sec">CLOCK PATH</text>
+
+  <!-- R4 antenna -->
+  <rect x="20" y="62" width="150" height="66" rx="8" class="box"/>
+  <text x="95" y="88" class="t" text-anchor="middle">GNSS antenna</text>
+  <text x="95" y="105" class="s" text-anchor="middle">R4 · multi-band L1/L2</text>
+  <text x="95" y="120" class="s" text-anchor="middle">active, needs 5 V</text>
+
+  <!-- R5 bias tee -->
+  <rect x="245" y="62" width="150" height="66" rx="8" class="box"/>
+  <text x="320" y="88" class="t" text-anchor="middle">Bias tee</text>
+  <text x="320" y="105" class="s" text-anchor="middle">R5 · ZFBT-4R2G-FT+</text>
+  <text x="253" y="122" class="p">RF&amp;DC</text>
+  <text x="387" y="122" class="p" text-anchor="end">RF</text>
+
+  <!-- DC into bias tee -->
+  <path d="M320,22 L320,60" class="dc"/>
+  <text x="328" y="34" class="p" fill="#dc2626">DC: 5 V from buck P3</text>
+  <text x="328" y="47" class="c">(see power chain)</text>
+
+  <!-- R6 splitter -->
+  <rect x="455" y="62" width="150" height="80" rx="8" class="box"/>
+  <text x="530" y="88" class="t" text-anchor="middle">Splitter</text>
+  <text x="530" y="105" class="s" text-anchor="middle">R6 · ZAPD-2-252-S+</text>
+  <text x="463" y="136" class="p">S</text>
+  <text x="597" y="104" class="p" text-anchor="end">1</text>
+  <text x="597" y="136" class="p" text-anchor="end">2</text>
+
+  <!-- B200 #1 -->
+  <rect x="650" y="40" width="180" height="110" rx="8" class="sdr"/>
+  <text x="740" y="64" class="t" text-anchor="middle">B200 #1 · L1 leg</text>
+  <text x="740" y="81" class="s" text-anchor="middle">R1 · 1584.5 MHz, 56 Msps</text>
+  <text x="658" y="104" class="p">RX2 A</text>
+  <text x="822" y="104" class="p" text-anchor="end">10 MHz</text>
+  <text x="822" y="138" class="p" text-anchor="end">PPS IN</text>
+
+  <!-- B200 #2 -->
+  <rect x="650" y="190" width="180" height="110" rx="8" class="sdr"/>
+  <text x="740" y="214" class="t" text-anchor="middle">B200 #2 · L2 leg</text>
+  <text x="740" y="231" class="s" text-anchor="middle">R1 · 1223 MHz, 56 Msps</text>
+  <text x="658" y="254" class="p">RX2 A</text>
+  <text x="822" y="254" class="p" text-anchor="end">10 MHz</text>
+  <text x="822" y="288" class="p" text-anchor="end">PPS IN</text>
+
+  <!-- RF connections -->
+  <path d="M170,95 L243,95" class="rf"/>
+  <text x="206" y="88" class="c" text-anchor="middle">C3 + C6</text>
+  <path d="M395,95 L453,95" class="rf"/>
+  <text x="424" y="88" class="c" text-anchor="middle">C2</text>
+  <path d="M605,100 L648,100" class="rf"/>
+  <text x="626" y="93" class="c" text-anchor="middle">C1</text>
+  <path d="M605,132 L624,132 L624,250 L648,250" class="rf"/>
+  <text x="630" y="200" class="c">C1</text>
+
+  <!-- R7 GPS antenna -->
+  <rect x="20" y="398" width="150" height="56" rx="8" class="box"/>
+  <text x="95" y="421" class="t" text-anchor="middle">GPS antenna</text>
+  <text x="95" y="440" class="s" text-anchor="middle">R7 · for the GPSDO</text>
+
+  <!-- R2 GPSDO -->
+  <rect x="245" y="392" width="150" height="68" rx="8" class="box"/>
+  <text x="320" y="418" class="t" text-anchor="middle">GPSDO</text>
+  <text x="320" y="435" class="s" text-anchor="middle">R2 · 10 MHz sine</text>
+  <text x="253" y="452" class="p">GPS</text>
+  <text x="387" y="452" class="p" text-anchor="end">10 MHz</text>
+
+  <!-- R3 FDIS-2 -->
+  <rect x="465" y="360" width="160" height="150" rx="8" class="box"/>
+  <text x="545" y="384" class="t" text-anchor="middle">Distribution amp</text>
+  <text x="545" y="401" class="s" text-anchor="middle">R3 · FDIS-2 (OCXO)</text>
+  <text x="473" y="438" class="p">EXT 10M IN</text>
+  <text x="617" y="420" class="p" text-anchor="end">1PPS out</text>
+  <text x="617" y="447" class="p" text-anchor="end">10 MHz out</text>
+  <text x="617" y="474" class="p" text-anchor="end">1PPS out</text>
+  <text x="617" y="501" class="p" text-anchor="end">10 MHz out</text>
+
+  <!-- clock connections -->
+  <path d="M170,426 L243,426" class="rf"/>
+  <path d="M395,426 L463,426" class="ref"/>
+  <text x="429" y="419" class="c" text-anchor="middle">C4</text>
+
+  <!-- nested lanes: higher destination = outer lane, lower source row -->
+  <path d="M625,416 L860,416 L860,284 L832,284" class="pps"/>
+  <path d="M625,443 L880,443 L880,250 L832,250" class="ref"/>
+  <path d="M625,470 L900,470 L900,134 L832,134" class="pps"/>
+  <path d="M625,497 L920,497 L920,100 L832,100" class="ref"/>
+  <text x="742" y="528" class="c" text-anchor="middle">C5 × 4 (equal lengths)</text>
+
+  <!-- legend -->
+  <g transform="translate(20,530)">
+    <line x1="0" y1="0" x2="28" y2="0" stroke="#1f6feb" stroke-width="2.2"/><text x="34" y="4" class="p">GNSS RF</text>
+    <line x1="100" y1="0" x2="128" y2="0" stroke="#d97706" stroke-width="2"/><text x="134" y="4" class="p">10 MHz</text>
+    <line x1="195" y1="0" x2="223" y2="0" stroke="#15803d" stroke-width="2" stroke-dasharray="6 4"/><text x="229" y="4" class="p">1PPS</text>
+    <line x1="275" y1="0" x2="303" y2="0" stroke="#dc2626" stroke-width="2"/><text x="309" y="4" class="p">DC</text>
+  </g>
+</svg>

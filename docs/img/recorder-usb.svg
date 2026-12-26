@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="aU" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <marker id="aDC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .box  { fill: #f8fafc; stroke: #334155; stroke-width: 1.5; }
+      .sdr  { fill: #eef2ff; stroke: #334155; stroke-width: 1.5; }
+      .t    { font-size: 14px; font-weight: 600; fill: #0f172a; }
+      .s    { font-size: 11.5px; fill: #475569; }
+      .p    { font-size: 10.5px; fill: #334155; }
+      .c    { font-size: 10.5px; fill: #64748b; font-style: italic; }
+      .usb  { stroke: #7c3aed; stroke-width: 2.4; fill: none; marker-end: url(#aU); }
+      .dc   { stroke: #dc2626; stroke-width: 2; fill: none; marker-end: url(#aDC); }
+      .rate { font-size: 11px; fill: #7c3aed; font-weight: 600; }
+    </style>
+  </defs>
+  <rect width="960" height="330" fill="#ffffff"/>
+
+  <!-- laptop -->
+  <rect x="20" y="70" width="170" height="170" rx="10" class="box"/>
+  <text x="98" y="150" class="t" text-anchor="middle">Laptop</text>
+  <text x="98" y="167" class="s" text-anchor="middle">2 × Thunderbolt 4</text>
+  <text x="98" y="182" class="s" text-anchor="middle">(USB4) ports</text>
+  <text x="182" y="105" class="p" text-anchor="end">port 1</text>
+  <text x="182" y="197" class="p" text-anchor="end">port 2</text>
+
+  <!-- SSD -->
+  <rect x="360" y="70" width="200" height="66" rx="8" class="box"/>
+  <text x="460" y="95" class="t" text-anchor="middle">NVMe enclosure + SSD</text>
+  <text x="460" y="112" class="s" text-anchor="middle">U1 · Thunderbolt 5 enclosure</text>
+  <text x="460" y="127" class="s" text-anchor="middle">U2 · 2 TB PCIe 5.0 NVMe</text>
+  <path d="M190,111 L358,111" class="usb"/>
+  <text x="274" y="104" class="c" text-anchor="middle">U5 · USB4, 1 ft</text>
+  <text x="274" y="128" class="rate" text-anchor="middle">writes ~450 MB/s, sustained</text>
+
+  <!-- hub -->
+  <rect x="360" y="170" width="200" height="66" rx="8" class="box"/>
+  <text x="460" y="195" class="t" text-anchor="middle">USB hub</text>
+  <text x="460" y="212" class="s" text-anchor="middle">U4 · Satechi TB4 slim hub</text>
+  <text x="460" y="227" class="s" text-anchor="middle">USB 3.2 Gen 2 downstream</text>
+  <path d="M190,203 L358,203" class="usb"/>
+  <text x="274" y="196" class="c" text-anchor="middle">U6 · USB4, 6 ft</text>
+  <text x="274" y="220" class="rate" text-anchor="middle">carries 2 × 224 MB/s</text>
+  <path d="M460,300 L460,238" class="dc"/>
+  <text x="468" y="290" class="p" fill="#dc2626">20 V DC from P1 (power chain)</text>
+
+  <!-- radios -->
+  <rect x="730" y="120" width="210" height="56" rx="8" class="sdr"/>
+  <text x="835" y="143" class="t" text-anchor="middle">B200 #1 · L1 leg</text>
+  <text x="835" y="160" class="s" text-anchor="middle">R1 · USB 3.0, bus-powered</text>
+  <rect x="730" y="230" width="210" height="56" rx="8" class="sdr"/>
+  <text x="835" y="253" class="t" text-anchor="middle">B200 #2 · L2 leg</text>
+  <text x="835" y="270" class="s" text-anchor="middle">R1 · USB 3.0, bus-powered</text>
+  <path d="M560,192 L640,192 L640,148 L728,148" class="usb"/>
+  <path d="M560,214 L640,214 L640,258 L728,258" class="usb"/>
+  <text x="684" y="141" class="c" text-anchor="middle">U3 · C to B</text>
+  <text x="684" y="251" class="c" text-anchor="middle">U3 · C to B</text>
+
+  <text x="20" y="28" class="t">Keep the SSD on its own laptop port.</text>
+  <text x="20" y="46" class="s">The two radios already use about half of what the hub can carry. A disk sharing the hub would compete with them, and a radio that loses its turn drops samples.</text>
+</svg>
