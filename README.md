@@ -137,15 +137,40 @@ my_capture/
 
 **Dropped samples are zero-filled at the right position.** A sample stamped with device time *T* always lands at file offset *(T − first_ts) × rate*. A drop becomes a short silence, not a time shift, and `run.json` records it.
 
-## Sample capture
+## Sample captures
 
-A 10-second fragment of a real drive capture, both legs in sc8, will be attached to the first release. Use it to try `iq_check.py` without any hardware:
+Two pieces of one real drive capture are attached to the [v0.1.0 release](https://github.com/dkrupenn/gnss-record-replay/releases/tag/v0.1.0). Both were recorded from a car at highway speed on 10 September 2026, with both legs at 56 Msps, converted to sc8.
+
+| Sample | Download | Unpacked | GPS satellites |
+|---|---|---|---|
+| `sample_10s` | 1.0 GB, one file | 2.2 GB | 10 |
+| `sample_60s` | 6.0 GB, four parts | 13.4 GB | 9 |
+
+The 10-second sample is enough to try `iq_check.py` without any hardware:
 
 ```bash
-python3 scripts/iq_check.py --load sample_capture --acquire
+curl -LO https://github.com/dkrupenn/gnss-record-replay/releases/download/v0.1.0/sample_10s.tar.gz
 ```
 
-It has no correction stream: correction providers' terms usually forbid redistributing their data.
+```bash
+tar xzf sample_10s.tar.gz
+```
+
+```bash
+python3 scripts/iq_check.py --load sample_10s --acquire
+```
+
+GitHub limits the size of each file, so the 1-minute sample comes in parts. Download all four, then join and unpack them in one step:
+
+```bash
+cat sample_60s.tar.gz.part-* | tar xzf -
+```
+
+`SHA256SUMS.txt` in the release has the checksums of the downloads.
+
+Expect the verdict `PASS WITH WARNINGS`. The warnings are about narrow spurs on the L2 leg: harmonics of the 10 MHz reference at 1200 and 1210 MHz, which raise the noise on Galileo E5b by an estimated 1–3 dB, and one weak unidentified spur near 1202 MHz.
+
+The samples have no correction stream: correction providers' terms usually forbid redistributing their data.
 
 ## Checking a capture
 
