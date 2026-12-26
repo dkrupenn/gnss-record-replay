@@ -61,6 +61,8 @@ IDs match the labels in [hardware.md](hardware.md) and the diagrams. Prices are 
 | S3 | 1 | $8 | [M3 × 70 mm screws](https://www.amazon.com/dp/B0CG2C1HXJ) |
 | S4 | 1 | $9 | [M3 × 90 mm screws](https://www.amazon.com/dp/B0D5LTQ28H) |
 
+The base plate, its feet and the bias-tee plate are 3D printed; see [the STL files](../hardware/3d-print/README.md). Filament is not in the totals.
+
 ## Totals
 
 | Group | Cost |
