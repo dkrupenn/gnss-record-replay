@@ -41,12 +41,16 @@ import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-# The reference docs sit beside scripts/ in a checkout, but the same files are
-# also kept in a flat working directory with no scripts/ subdirectory. Climbing
-# to the parent unconditionally would, in that layout, walk whatever else lives
-# alongside the project -- on one machine 126 unrelated markdown files.
-DOC_ROOT = (os.path.dirname(HERE) if os.path.basename(HERE) == "scripts"
-            else HERE)
+# In a checkout this file is <repo>/recorder/scripts/, and the audit covers the
+# whole repository's docs. The same files are also kept in other layouts, so
+# climb only through folder names that are recognised: climbing blindly would
+# walk whatever else lives alongside the project -- on one machine 126
+# unrelated markdown files.
+DOC_ROOT = HERE
+for _name in ("scripts", "recorder"):
+    if os.path.basename(DOC_ROOT) != _name:
+        break
+    DOC_ROOT = os.path.dirname(DOC_ROOT)
 
 PY = sorted(f for f in os.listdir(HERE) if f.endswith(".py"))
 SH = sorted(f for f in os.listdir(HERE) if f.endswith(".sh"))
@@ -331,6 +335,31 @@ class TestDocsArePastable(unittest.TestCase):
                 finally:
                     os.unlink(tmp)
         self.assertEqual([], problems, "unpasteable shell in the docs")
+
+    def test_relative_links_resolve(self):
+        """A moved file or renamed heading leaves links that only fail once
+        somebody clicks them."""
+        def anchors(path):
+            with open(path, encoding="utf-8") as fh:
+                heads = re.findall(r"^#+ +(.+?) *$", fh.read(), re.M)
+            return {re.sub(r"[^\w\- ]", "", h.lower()).replace(" ", "-")
+                    for h in heads}
+        problems = []
+        for path in self._docs():
+            with open(path, encoding="utf-8") as fh:
+                links = re.findall(r"\]\(([^)\s]+)\)", fh.read())
+            rel = os.path.relpath(path, DOC_ROOT)
+            for link in links:
+                if re.match(r"[a-z]+:", link):
+                    continue
+                target, _, frag = link.partition("#")
+                full = os.path.normpath(os.path.join(os.path.dirname(path),
+                                                     target)) if target else path
+                if not os.path.exists(full):
+                    problems.append(f"{rel}: {link} (no such file)")
+                elif frag and full.endswith(".md") and frag not in anchors(full):
+                    problems.append(f"{rel}: {link} (no such heading)")
+        self.assertEqual([], problems, "broken links in the docs")
 
     def test_no_empty_code_blocks(self):
         problems = []
