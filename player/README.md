@@ -29,6 +29,7 @@ capture ── radio 1 (L1) ── pad ─┐
 Each radio transmits one band through a 30 dB pad. A combiner joins the bands, a programmable attenuator sets the level, and a splitter feeds two receivers: a reference receiver in a shielded box, and the one you are testing. A GPSDO and a distribution amplifier keep both radios on one clock.
 
 - [docs/hardware.md](docs/hardware.md): wiring of the RF, clock, USB and power chains and the reference receiver, with diagrams.
+- [hardware/3d-print](hardware/3d-print/README.md): STL files for the two boards, the radio braces and the feet.
 - [docs/bom.md](docs/bom.md): every part, with links and prices. About **$3,500** including a 2 TB SSD and the reference receiver, not counting the laptop. The recorder's radios, clock, SSD and hub do both jobs.
 
 **Building less than this?** The programmable attenuator (a Mini-Circuits RUDAT or RCDAT) is optional, but without it you set the level by swapping pads. With one receiver you need neither the second splitter nor the box. Always keep a DC block in front of a receiver that puts antenna power on its RF input. Most do.

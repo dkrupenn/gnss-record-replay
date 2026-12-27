@@ -61,6 +61,7 @@ IDs match the labels in [hardware.md](hardware.md) and the diagrams. Prices are 
 | S2 | 1 | $8 | [M3 × 50 mm screws](https://www.amazon.com/dp/B0CG2B54ZG) |
 | S3 | 1 | $8 | [M3 × 70 mm screws](https://www.amazon.com/dp/B0CG2C1HXJ) |
 | S4 | 1 | $9 | [M3 × 90 mm screws](https://www.amazon.com/dp/B0D5LTQ28H) |
+| S5 | 1 | $13 | [M2.3 × 8 mm self-tapping screws](https://www.amazon.com/dp/B0BM47WKNL), for the feet |
 
 The base plate, its feet and the bias-tee plate are 3D printed; see [the STL files](../hardware/3d-print/README.md). Filament is not in the totals.
 
@@ -72,7 +73,7 @@ The base plate, its feet and the bias-tee plate are 3D printed; see [the STL fil
 | RF cables and connectors | $197 |
 | USB chain (incl. SSD $372 and enclosure $156) | $700 |
 | Power | $189 |
-| Mounting | $34 |
-| **Total, excluding the laptop** | **$2,795** |
+| Mounting | $47 |
+| **Total, excluding the laptop** | **$2,808** |
 
 Not included: a laptop with two Thunderbolt 4 / USB4 ports (tested on an Apple Silicon MacBook Air).

@@ -16,7 +16,7 @@ IDs match the labels in [hardware.md](hardware.md) and the diagrams. They are th
 | R6 | 2 | $22 | [30 dB fixed attenuator, Mini-Circuits VAT-30A+](https://www.minicircuits.com/WebStore/dashboard.html?model=VAT-30A%2B) | One on each radio's TX port |
 | R7 | 1 | $30 | [DC block, Mini-Circuits BLK-18-S+](https://www.minicircuits.com/WebStore/dashboard.html?model=BLK-18-S%2B) | Protects the splitter from the antenna power of the receiver under test |
 | R8 | 1 | $300 | [Programmable attenuator, Mini-Circuits RUDAT-6000-90](https://www.minicircuits.com/WebStore/dashboard.html?model=RUDAT-6000-90) | 0–90 dB in 0.25 dB steps, set over USB |
-| R9 | 10 | $13 | [SMA male 50 Ω terminator](https://www.amazon.com/dp/B0BBVT3DLY) | Optional, not in the total. For unused RF ports |
+| R9 | 10 | $6.50 | [SMA male 50 Ω terminator](https://www.amazon.com/dp/B0BBVT3DLY) | Optional, not in the total. For unused RF ports. Sold in pairs at $13 |
 
 ## RF cables
 
@@ -45,7 +45,7 @@ IDs match the labels in [hardware.md](hardware.md) and the diagrams. They are th
 |---|---|---|---|---|
 | P1 | 1 | $25 | [12 V → 20 V step-up converter, 3 A](https://www.amazon.com/dp/B0DP6PW3JN) | Hub power |
 | P2 | 1 | $30 | [110 V AC → 12 V DC power supply, 300 W](https://www.aliexpress.us/item/3256807208787904.html) | Mains input |
-| P3 | 1 | $20 | [Lever splicing connector, 2 in / 2 out](https://www.amazon.com/dp/B0CBP7WWML) | 20 V only: step-up converter → hub |
+| P3 | 1 | $20 | [Lever splicing connector, 2 in / 2 out](https://www.amazon.com/dp/B0CBP7WWML) | 20 V only: one on the power board, one on the main board. Check that the pack has two |
 | P4 | 2 | $13 | [Lever splicing connector, 2 in / 4 out](https://www.amazon.com/dp/B09Q1WSKZM) | 12 V only: one on the power board, one on the main board |
 | P5 | 1 | $9.48 | [5.5 × 2.5 mm male DC pigtails](https://www.amazon.com/dp/B0GH19471G) | Hub DC plug, 20 V |
 | P6 | 1 | $6.99 | [IEC 320 C14 panel-mount inlet](https://www.amazon.com/dp/B081C32LWG) | Mains input |
@@ -75,6 +75,9 @@ A receiver in a shielded box that stays on the rig, so every replay is also seen
 | S2 | 1 | $8 | [M3 × 50 mm screws](https://www.amazon.com/dp/B0CG2B54ZG) |
 | S3 | 1 | $8 | [M3 × 70 mm screws](https://www.amazon.com/dp/B0CG2C1HXJ) |
 | S4 | 1 | $9 | [M3 × 90 mm screws](https://www.amazon.com/dp/B0D5LTQ28H) |
+| S5 | 1 | $13 | [M2.3 × 8 mm self-tapping screws](https://www.amazon.com/dp/B0BM47WKNL), for the feet |
+
+The two boards, the radio braces and the feet are 3D printed; see [the STL files](../hardware/3d-print/README.md). Filament is not in the totals.
 
 ## Totals
 
@@ -85,7 +88,7 @@ A receiver in a shielded box that stays on the rig, so every replay is also seen
 | USB chain (incl. SSD $372 and enclosure $156) | $721 |
 | Power | $148 |
 | Reference receiver | $405 |
-| Mounting | $34 |
-| **Total, excluding the laptop** | **$3,503** |
+| Mounting | $47 |
+| **Total, excluding the laptop** | **$3,516** |
 
 Not included: a laptop with two Thunderbolt 4 / USB4 ports (tested on an Apple Silicon MacBook Pro), and the receiver you want to test.

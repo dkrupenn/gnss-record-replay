@@ -57,11 +57,12 @@
   <path d="M565,150 L565,213" class="dc"/>
   <text x="573" y="186" class="c">12 V</text>
 
-  <rect x="500" y="300" width="130" height="56" rx="8" class="v20b"/>
-  <text x="565.0" y="324.0" class="t" text-anchor="middle">20 V splice</text>
-  <text x="565.0" y="340.0" class="s" text-anchor="middle">P3 · 2 in / 2 out</text>
-  <path d="M565,275 L565,298" class="v20"/>
-  <text x="573" y="291" class="c">20 V</text>
+  <rect x="500" y="292" width="130" height="72" rx="8" class="v20b"/>
+  <text x="565.0" y="316.0" class="t" text-anchor="middle">20 V splice</text>
+  <text x="565.0" y="332.0" class="s" text-anchor="middle">P3 (first)</text>
+  <text x="565.0" y="348.0" class="s" text-anchor="middle">2 in / 2 out</text>
+  <path d="M565,275 L565,290" class="v20"/>
+  <text x="573" y="287" class="c">20 V</text>
 
   <rect x="790" y="70" width="120" height="80" rx="8" class="bus"/>
   <text x="850.0" y="98.0" class="t" text-anchor="middle">12 V splice</text>
@@ -82,17 +83,23 @@
   <text x="929" y="82" class="c" text-anchor="middle">P8</text>
   <text x="937" y="181" class="c" text-anchor="end">P8</text>
 
-  <rect x="930" y="295" width="130" height="66" rx="8" class="box"/>
-  <text x="995.0" y="324.0" class="t" text-anchor="middle">USB hub</text>
-  <text x="995.0" y="340.0" class="s" text-anchor="middle">U4 · 20 V</text>
-  <path d="M630,328 L928,328" class="v20"/>
-  <text x="850" y="321" class="c" text-anchor="middle">P5 pigtail</text>
+  <rect x="790" y="292" width="120" height="72" rx="8" class="v20b"/>
+  <text x="850.0" y="316.0" class="t" text-anchor="middle">20 V splice</text>
+  <text x="850.0" y="332.0" class="s" text-anchor="middle">P3 (second)</text>
+  <text x="850.0" y="348.0" class="s" text-anchor="middle">2 in / 2 out</text>
+  <path d="M630,328 L788,328" class="v20"/>
+
+  <rect x="950" y="295" width="110" height="66" rx="8" class="box"/>
+  <text x="1005.0" y="324.0" class="t" text-anchor="middle">USB hub</text>
+  <text x="1005.0" y="340.0" class="s" text-anchor="middle">U4 · 20 V</text>
+  <path d="M910,328 L948,328" class="v20"/>
+  <text x="929" y="321" class="c" text-anchor="middle">P5</text>
   <text x="692" y="321" class="c" text-anchor="middle">20 V</text>
   <text x="785" y="240" class="c">The hub powers both radios, the</text>
   <text x="785" y="254" class="c">attenuator and the receiver over USB.</text>
   <text x="25" y="235" class="warn">⚠ Never join P3 to P4.</text>
   <text x="25" y="252" class="s">P3 carries 20 V and P4 carries 12 V. Joined, they put 20 V on</text>
-  <text x="25" y="268" class="s">the GPSDO and the distribution amp. Label both blocks.</text>
+  <text x="25" y="268" class="s">the GPSDO and the distribution amp. Label the blocks.</text>
   <line x1="25" y1="402" x2="53" y2="402" stroke="#6b7280" stroke-width="2.2"/>
   <text x="59" y="406" class="p">110 V AC</text>
   <line x1="139" y1="402" x2="167" y2="402" stroke="#dc2626" stroke-width="2.2"/>

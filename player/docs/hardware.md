@@ -65,16 +65,18 @@ Power is made on one board and used on another, so the mains wiring stays away f
 
 1. The power cord P7 plugs into the panel inlet P6, which feeds the power supply P2 (110 V AC to 12 V DC).
 2. P2's 12 V output goes to the first splice block P4.
-3. One output pair of P4 feeds the step-up converter P1 (12 V to 20 V). The other goes to the main board.
-4. P1's 20 V output goes to the splice block P3, and from there to the main board.
+3. One output pair of P4 feeds the step-up converter P1 (12 V to 20 V). Another goes to the main board.
+4. P1's 20 V output goes to the first splice block P3, and from there to the main board.
 
 **Main board**
+
+Two splice blocks receive the power: the second P4 takes the 12 V, the second P3 the 20 V.
 
 | Load | Gets | How |
 |---|---|---|
 | GPSDO R2 | 12 V | second splice P4 → DC pigtail P8 |
 | Distribution amp R3 | 12 V | second splice P4 → DC pigtail P8 |
-| USB hub U4 | 20 V | splice P3 → DC pigtail P5 |
+| USB hub U4 | 20 V | second splice P3 → DC pigtail P5 |
 
 > **Never join P3 to P4.** P4 carries 12 V and P3 carries 20 V. Joined, they put 20 V on the GPSDO and the distribution amplifier. Label the blocks. The plugs help: the 20 V pigtail P5 is 5.5 × 2.5 mm, the 12 V pigtails P8 are 5.5 × 2.1 mm. Check the voltage and polarity at every plug with a meter before you connect a load.
 
