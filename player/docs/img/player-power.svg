@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 430" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="aac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+    <marker id="adc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="av20" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9333ea"/></marker>
+    <style>
+      .box  { fill: #f8fafc; stroke: #334155; stroke-width: 1.5; }
+      .sdr  { fill: #eef2ff; stroke: #334155; stroke-width: 1.5; }
+      .bus  { fill: #fef2f2; stroke: #b91c1c; stroke-width: 1.8; }
+      .v20b { fill: #faf5ff; stroke: #9333ea; stroke-width: 1.8; }
+      .enc  { fill: #f1f5f9; stroke: #334155; stroke-width: 2.5; }
+      .grp  { fill: none; stroke: #94a3b8; stroke-width: 1.2; stroke-dasharray: 5 4; }
+      .t    { font-size: 14px; font-weight: 600; fill: #0f172a; }
+      .s    { font-size: 11.5px; fill: #475569; }
+      .p    { font-size: 10.5px; fill: #334155; }
+      .c    { font-size: 10.5px; fill: #64748b; font-style: italic; }
+      .sec  { font-size: 12px; font-weight: 700; fill: #94a3b8; letter-spacing: 1px; }
+      .warn { font-size: 11.5px; fill: #b91c1c; font-weight: 600; }
+      .rate { font-size: 11px; fill: #7c3aed; font-weight: 600; }
+      .ac   { stroke: #6b7280; stroke-width: 2.2; fill: none; marker-end: url(#aac); }
+      .dc   { stroke: #dc2626; stroke-width: 2.2; fill: none; marker-end: url(#adc); }
+      .v20  { stroke: #9333ea; stroke-width: 2.2; fill: none; marker-end: url(#av20); }
+    </style>
+  </defs>
+  <rect width="1080" height="430" fill="#ffffff"/>
+
+  <rect x="10" y="40" width="745" height="330" rx="10" class="grp"/>
+  <rect x="775" y="40" width="295" height="330" rx="10" class="grp"/>
+  <text x="20" y="30" class="sec">POWER BOARD</text>
+  <text x="785" y="30" class="sec">MAIN BOARD</text>
+
+  <rect x="25" y="80" width="110" height="60" rx="8" class="box"/>
+  <text x="80.0" y="106.0" class="t" text-anchor="middle">Power cord</text>
+  <text x="80.0" y="122.0" class="s" text-anchor="middle">P7 · 110 V AC</text>
+
+  <rect x="165" y="80" width="110" height="60" rx="8" class="box"/>
+  <text x="220.0" y="106.0" class="t" text-anchor="middle">Panel inlet</text>
+  <text x="220.0" y="122.0" class="s" text-anchor="middle">P6 · IEC C14</text>
+
+  <rect x="305" y="76" width="140" height="68" rx="8" class="box"/>
+  <text x="375.0" y="98.0" class="t" text-anchor="middle">Power supply</text>
+  <text x="375.0" y="114.0" class="s" text-anchor="middle">P2 · AC → 12 V DC</text>
+  <text x="375.0" y="130.0" class="s" text-anchor="middle">300 W</text>
+  <path d="M135,110 L163,110" class="ac"/>
+  <path d="M275,110 L303,110" class="ac"/>
+  <path d="M445,110 L498,110" class="dc"/>
+  <text x="471" y="103" class="c" text-anchor="middle">12 V</text>
+
+  <rect x="500" y="70" width="130" height="80" rx="8" class="bus"/>
+  <text x="565.0" y="98.0" class="t" text-anchor="middle">12 V splice</text>
+  <text x="565.0" y="114.0" class="s" text-anchor="middle">P4 (first)</text>
+  <text x="565.0" y="130.0" class="s" text-anchor="middle">2 in / 4 out</text>
+
+  <rect x="500" y="215" width="130" height="60" rx="8" class="box"/>
+  <text x="565.0" y="241.0" class="t" text-anchor="middle">Step-up</text>
+  <text x="565.0" y="257.0" class="s" text-anchor="middle">P1 · 12 V → 20 V</text>
+  <path d="M565,150 L565,213" class="dc"/>
+  <text x="573" y="186" class="c">12 V</text>
+
+  <rect x="500" y="300" width="130" height="56" rx="8" class="v20b"/>
+  <text x="565.0" y="324.0" class="t" text-anchor="middle">20 V splice</text>
+  <text x="565.0" y="340.0" class="s" text-anchor="middle">P3 · 2 in / 2 out</text>
+  <path d="M565,275 L565,298" class="v20"/>
+  <text x="573" y="291" class="c">20 V</text>
+
+  <rect x="790" y="70" width="120" height="80" rx="8" class="bus"/>
+  <text x="850.0" y="98.0" class="t" text-anchor="middle">12 V splice</text>
+  <text x="850.0" y="114.0" class="s" text-anchor="middle">P4 (second)</text>
+  <text x="850.0" y="130.0" class="s" text-anchor="middle">2 in / 4 out</text>
+  <path d="M630,110 L788,110" class="dc"/>
+  <text x="692" y="103" class="c" text-anchor="middle">12 V</text>
+
+  <rect x="950" y="60" width="110" height="50" rx="8" class="box"/>
+  <text x="1005.0" y="81.0" class="t" text-anchor="middle">GPSDO</text>
+  <text x="1005.0" y="97.0" class="s" text-anchor="middle">R2 · 12 V</text>
+
+  <rect x="950" y="140" width="110" height="50" rx="8" class="box"/>
+  <text x="1005.0" y="161.0" class="t" text-anchor="middle">Distr. amp</text>
+  <text x="1005.0" y="177.0" class="s" text-anchor="middle">R3 · 12 V</text>
+  <path d="M910,90 L948,90" class="dc"/>
+  <path d="M910,130 L930,130 L930,165 L948,165" class="dc"/>
+  <text x="929" y="82" class="c" text-anchor="middle">P8</text>
+  <text x="937" y="181" class="c" text-anchor="end">P8</text>
+
+  <rect x="930" y="295" width="130" height="66" rx="8" class="box"/>
+  <text x="995.0" y="324.0" class="t" text-anchor="middle">USB hub</text>
+  <text x="995.0" y="340.0" class="s" text-anchor="middle">U4 · 20 V</text>
+  <path d="M630,328 L928,328" class="v20"/>
+  <text x="850" y="321" class="c" text-anchor="middle">P5 pigtail</text>
+  <text x="692" y="321" class="c" text-anchor="middle">20 V</text>
+  <text x="785" y="240" class="c">The hub powers both radios, the</text>
+  <text x="785" y="254" class="c">attenuator and the receiver over USB.</text>
+  <text x="25" y="235" class="warn">⚠ Never join P3 to P4.</text>
+  <text x="25" y="252" class="s">P3 carries 20 V and P4 carries 12 V. Joined, they put 20 V on</text>
+  <text x="25" y="268" class="s">the GPSDO and the distribution amp. Label both blocks.</text>
+  <line x1="25" y1="402" x2="53" y2="402" stroke="#6b7280" stroke-width="2.2"/>
+  <text x="59" y="406" class="p">110 V AC</text>
+  <line x1="139" y1="402" x2="167" y2="402" stroke="#dc2626" stroke-width="2.2"/>
+  <text x="173" y="406" class="p">12 V DC</text>
+  <line x1="246" y1="402" x2="274" y2="402" stroke="#9333ea" stroke-width="2.2"/>
+  <text x="280" y="406" class="p">20 V DC</text>
+</svg>

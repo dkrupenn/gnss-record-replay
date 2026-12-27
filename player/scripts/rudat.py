@@ -171,6 +171,12 @@ def get_level():
         return att.get_attenuation()
 
 
+def max_level():
+    """The unit's maximum attenuation in dB, or None for an unknown model."""
+    with Attenuator() as att:
+        return att.max_attenuation()
+
+
 def set_level(db):
     with Attenuator() as att:
         return att.set_attenuation(db)

@@ -635,8 +635,8 @@ class TestRudat(Attenuator):
 
 class TestAttenSweep(Attenuator):
     @staticmethod
-    def row(db, cno1, cno2, mag=165, locks=12):
-        return {"db": db, "seen": 9, "fix": 3, "mag": {1: mag, 2: mag},
+    def row(db, cno1, cno2, agc=0.9, locks=12):
+        return {"db": db, "seen": 9, "fix": 3, "agc": {1: agc, 2: agc},
                 "cno": {1: cno1, 2: cno2}, "locks": {1: locks, 2: locks}}
 
     def test_suggests_the_weakest_setting_on_the_plateau_of_both_bands(self):
@@ -645,8 +645,8 @@ class TestAttenSweep(Attenuator):
                 self.row(25, 45, 42)]
         self.assertEqual(A.suggest(rows), 27)
 
-    def test_clipping_and_missing_band_2_never_win(self):
-        self.assertIsNone(A.suggest([self.row(30, 44, 40, mag=250)]))
+    def test_too_strong_and_missing_band_2_never_win(self):
+        self.assertIsNone(A.suggest([self.row(30, 44, 40, agc=0.8)]))
         r = self.row(30, 44, 40)
         r["locks"][2] = 0
         self.assertIsNone(A.suggest([r]))
@@ -657,23 +657,31 @@ class TestAttenSweep(Attenuator):
         with mock.patch.object(A, "sample", side_effect=samples):
             return A.sweep(ser, [40, 30, 20], 0, 0, 0)
 
-    def test_stops_at_the_first_clipping_level(self):
-        good = self.row(0, 44, 40)
-        hot = self.row(0, 46, 43)
-        hot["mag"][2] = 249
-        rows, out = quiet(self.sweep, [good, hot])
+    def test_stops_when_the_receiver_turns_its_gain_down(self):
+        rest = self.row(0, None, None, agc=7020, locks=0)
+        good = self.row(0, 44, 40, agc=6318)
+        hot = self.row(0, 46, 43, agc=6318)
+        hot["agc"][2] = 5600
+        rows, out = quiet(self.sweep, [rest, good, hot])
         self.assertEqual([r["db"] for r in rows], [40, 30])
-        self.assertIn("CLIPPING on band 2", out)
-        self.assertEqual(self.state()["log"], [40, 30], "20 dB was applied")
+        self.assertAlmostEqual(rows[0]["agc"][1], 0.9)
+        self.assertIn("TOO STRONG on band 2", out)
+        self.assertEqual(self.state()["log"], [90, 40, 30], "20 dB was applied")
+
+    def test_no_signal_is_not_too_strong(self):
+        off = [self.row(0, None, None, agc=7020, locks=0) for _ in range(4)]
+        rows, out = quiet(self.sweep, off)
+        self.assertEqual([r["db"] for r in rows], [40, 30, 20])
+        self.assertNotIn("TOO STRONG", out)
 
     def test_silent_receiver_is_not_a_weak_signal(self):
-        silent = {**self.row(0, None, None, mag=None, locks=0), "seen": 0}
+        silent = {**self.row(0, None, None, agc=None, locks=0), "seen": 0}
         with self.assertRaisesRegex(RuntimeError, "sends nothing"):
             quiet(self.sweep, [silent])
 
-    def test_clipping_never_advises_a_stronger_signal(self):
-        weak, hot = self.row(40, None, None, locks=0), self.row(30, 46, 43, 250)
-        for rows in ([hot], [self.row(30, None, None, 250, 0)], [weak, hot]):
+    def test_too_strong_never_advises_a_stronger_signal(self):
+        weak, hot = self.row(40, None, None, locks=0), self.row(30, 46, 43, 0.7)
+        for rows in ([hot], [self.row(30, None, None, 0.7, 0)], [weak, hot]):
             out = " ".join(A.no_suggestion(rows))
             self.assertIn("Do NOT lower", out)
             self.assertNotIn("L2 signals", out)

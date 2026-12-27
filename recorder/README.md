@@ -4,7 +4,7 @@ Records GNSS L1 and L2 together with two USRP B200-class radios on one clock, pl
 
 > **Status: works on one rig.** Two B200-class radios on macOS (Apple Silicon) with MacPorts UHD. A 30-minute static capture, replayed later, gave a centimetre-level RTK FIXED solution that held 100% of the time from the first fix on. **Linux: untested.**
 >
-> **Hardware re-test pending.** The 1PPS check, the start sequence and the correction client were reworked after that capture. The reworked code passes its tests against simulated radios but has not yet run on real ones.
+> The 1PPS check, start sequence and correction client were reworked after that capture and re-tested on the same radios with a 20 s recording: no dropped samples, both legs on one start time, corrections saved. **Not tested on real radios:** what the 1PPS check does when a cable is missing.
 
 **Run the commands on this page from the `recorder/` folder.**
 

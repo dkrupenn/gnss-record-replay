@@ -65,11 +65,11 @@
   <!-- loads column A -->
   <rect x="690" y="40" width="160" height="52" rx="8" class="box"/>
   <text x="770" y="62" class="t" text-anchor="middle">GPSDO</text>
-  <text x="770" y="79" class="s" text-anchor="middle">R2 · 12 V</text>
+  <text x="770" y="79" class="s" text-anchor="middle">R2 · 12 V, pigtail P12</text>
 
   <rect x="690" y="112" width="160" height="52" rx="8" class="box"/>
   <text x="770" y="134" class="t" text-anchor="middle">Distribution amp</text>
-  <text x="770" y="151" class="s" text-anchor="middle">R3 · FDIS-2 · 12 V</text>
+  <text x="770" y="151" class="s" text-anchor="middle">R3 · 12 V, pigtail P12</text>
 
   <rect x="690" y="184" width="160" height="52" rx="8" class="box"/>
   <text x="770" y="206" class="t" text-anchor="middle">Buck converter</text>

@@ -145,6 +145,7 @@ def main():
         stem = base[:-5] if base.endswith(".sc16") else base
         outdir = a.outdir or os.path.dirname(os.path.abspath(src))
         dst = os.path.join(outdir, stem + ".sc8")
+        os.makedirs(outdir, exist_ok=True)
         if os.path.exists(dst) and not a.force:
             sys.exit(f"exists (use --force): {dst}")
         need = os.path.getsize(src) // 2

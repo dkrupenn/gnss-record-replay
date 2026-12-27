@@ -13,8 +13,8 @@ from datetime import datetime, timedelta, timezone
 
 import serial
 try:
-    from pyubx2 import (UBXReader, UBXMessage, UBX_PROTOCOL, POLL, SET,
-                        SET_LAYER_BBR, SET_LAYER_RAM, TXN_NONE)
+    from pyubx2 import (UBXReader, UBXMessage, ERR_IGNORE, UBX_PROTOCOL,
+                        POLL, SET, SET_LAYER_BBR, SET_LAYER_RAM, TXN_NONE)
 except ImportError:
     sys.exit("pyubx2 required:  pip install pyubx2")
 
@@ -483,7 +483,8 @@ class UbloxReceiver(Receiver):
     def read(self, stop_evt):
         # UBX only: constructing NMEA objects for messages we discard is pure
         # parser load on the thread that must keep the port drained.
-        ubr = UBXReader(self.ser, protfilter=UBX_PROTOCOL)
+        ubr = UBXReader(self.ser, protfilter=UBX_PROTOCOL,
+                        quitonerror=ERR_IGNORE)
         while not stop_evt.is_set():
             try:
                 _, msg = ubr.read()

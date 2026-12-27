@@ -4,9 +4,7 @@ Sends a recording back into a GNSS receiver over coax: L1 and L2 from two USRP B
 
 > **Over coax only.** Never connect an antenna to a transmitting radio. Re-radiating GNSS signals can disrupt every receiver nearby, aircraft included, and is illegal almost everywhere.
 
-> **Status: hardware re-test pending.** These scripts come from a working rig (macOS, MacPorts UHD, u-blox ZED-F9R), where a replayed 30-minute static capture reached RTK FIXED and held it 100% of the time from the first fix on. They were reworked for this release. The reworked code passes its tests against simulated radios, attenuator and receiver, but has not yet run on real ones. **Linux: untested.**
->
-> **Parts list, wiring and diagrams are coming.** Until then the outline below is all there is.
+> **Status: works on one rig** (macOS, MacPorts UHD, u-blox ZED-F9R). A static capture reached RTK FIXED in 61–75 s in five runs out of five, and held it for the 60 s each run was scored. An earlier version of the scripts held it through a full 30-minute replay. A 200 s clip looped for 27 minutes without an underflow. **Linux: untested.**
 
 **Run the commands on this page from the `player/scripts/` folder.** Keep `recorder/` next to `player/`: the player uses the recorder's code to open and align the radios.
 
@@ -24,11 +22,19 @@ capture ── radio 1 (L1) ── pad ─┐
 - **The receiver is cold-started first,** so nothing carries over from the last run.
 - **A run that went wrong says so.** Transmit underflows, a lost clock lock, a receiver that stopped answering or a level that was not set are reported as rig faults, not as receiver results.
 
-## What you need
+## Hardware
 
-- Two B200-class radios with a shared 10 MHz and 1PPS. The recorder's radios and clock will do; see [the recorder's wiring](../recorder/docs/hardware.md).
-- Fixed attenuators on the TX ports, a combiner, and a Mini-Circuits RUDAT or RCDAT programmable attenuator. The attenuator is optional, but without it you set the level by swapping pads.
-- A DC block, if your receiver puts antenna power on its RF input. Most do.
+![RF and clock chain](docs/img/player-rf-clock.svg)
+
+Each radio transmits one band through a 30 dB pad. A combiner joins the bands, a programmable attenuator sets the level, and a splitter feeds two receivers: a reference receiver in a shielded box, and the one you are testing. A GPSDO and a distribution amplifier keep both radios on one clock.
+
+- [docs/hardware.md](docs/hardware.md): wiring of the RF, clock, USB and power chains and the reference receiver, with diagrams.
+- [docs/bom.md](docs/bom.md): every part, with links and prices. About **$3,500** including a 2 TB SSD and the reference receiver, not counting the laptop. The recorder's radios, clock, SSD and hub do both jobs.
+
+**Building less than this?** The programmable attenuator (a Mini-Circuits RUDAT or RCDAT) is optional, but without it you set the level by swapping pads. With one receiver you need neither the second splitter nor the box. Always keep a DC block in front of a receiver that puts antenna power on its RF input. Most do.
+
+## Software
+
 - **UHD with its Python API,** as for the [recorder](../recorder/README.md#software).
 - In your normal `python3`:
 
@@ -51,7 +57,7 @@ export CAPTURE=/Volumes/GNSS-DATA/my_capture
 python3 rudat.py info
 ```
 
-**2. Find the level, from the weakest signal up.** Too much signal is the failure to avoid: it overloads the receiver, and a u-blox receiver driven into clipping can stop answering until its USB is unplugged. So start at maximum attenuation, which `rudat.py info` prints for your model (90 dB here). In one terminal:
+**2. Find the level, from the weakest signal up.** Too much signal is the failure to avoid: it overloads the receiver, and a u-blox receiver driven much too hard can stop answering until its USB is unplugged. So start at maximum attenuation, which `rudat.py info` prints for your model (90 dB here). In one terminal:
 
 ```bash
 python3 rudat.py set 90
@@ -65,7 +71,7 @@ In a second one, which needs `CMFIX_PORT` set too:
 python3 atten_sweep.py --port $CMFIX_PORT --settings 60,55,50,45,40,35,30
 ```
 
-It steps down, stops at the first sign of clipping, puts the attenuator back, and suggests a setting. If it never sees a signal, continue with lower settings. Stop the first terminal with Ctrl-C when done.
+It steps down, stops once the receiver has turned its own gain down by a fifth, puts the attenuator back, and suggests a setting. If it never sees a signal, continue with lower settings. Stop the first terminal with Ctrl-C when done.
 
 **The setting is only right for that TX gain and those pads and cables.** On the reference rig, with 89.75 dB TX gain and a 30 dB pad on each TX port, it is 25 dB. Don't copy that number to a different chain.
 
@@ -80,10 +86,10 @@ This sets the attenuator, cold-starts the receiver, plays the RF and the correct
 **No corrections in the capture?** That includes the [published samples](../README.md#sample-captures). Measure on the RF alone:
 
 ```bash
-./run_cmfix.sh 40 sample ~/Downloads/sample_60s --rf-only
+./run_cmfix.sh 40 sample ~/Downloads/sample_300s --rf-only
 ```
 
-A cold receiver has to decode the orbits from the signal first, which takes 30 s or more, so a one-minute capture may only just reach a position, and the 10-second one cannot.
+A cold receiver has to decode the orbits from the signal first. A ZED-F9R took about 30 s, so the 1-minute sample leaves only half a minute of navigation; use the 5-minute one.
 
 ## Reading the result
 
@@ -117,7 +123,7 @@ To compare attenuator settings properly:
 | `--receiver` | Works with | What it can do |
 |---|---|---|
 | `ublox` (default) | u-blox receivers over UBX; used with a ZED-F9R | Cold start, set-up, carrier lock per band, corrections used |
-| `nmea` | Any receiver that sends NMEA 4.10/4.11 GGA, GSA and GSV | Scores the fix. Cold start and set-up are up to you. Tested with synthetic data only |
+| `nmea` | Any receiver that sends NMEA 4.10/4.11 GGA, GSA and GSV | Scores the fix. Cold start and set-up are up to you: without a cold start, one test run lost its fix. Tested with a ZED-F9R's NMEA output, not with another maker's receiver |
 
 **What it changes on a u-blox receiver.** Most of it is in RAM only and is gone after a power cycle: the correction input, the output messages, NMEA off, RTK fixed mode, and the automotive dynamic model. One setting lasts longer: **sensor fusion is switched off in battery-backed memory too,** because the IMU sits still while the signal says it is moving. On a board with a backup battery it stays off after a power cycle. Turn `CFG-SFCORE-USE_SF` back on before the receiver goes into a vehicle.
 
@@ -148,4 +154,4 @@ Every script explains itself with `--help`. `run_tests.sh` runs all the checks w
 - **Cold-start the receiver before the RF starts, not after.** The reset takes about 35 s, and corrections sent late are no use to it.
 - **Put pads right at the TX ports.** An unshielded receiver board or a leaky cable re-radiates the replay, and other receivers in the room pick it up. The weaker the signal in the cabling, the less gets out.
 - **One program per serial port.** Two readers each get part of every message, and the receiver never seems to fix.
-- **Looping is not a return journey.** At the end of the capture, time and position jump back to the start, and the receiver has to re-acquire. Record a round trip if you need one.
+- **Looping is not a return journey.** At the end of the capture, time and position jump back to the start, and the receiver has to re-acquire. With a 200 s clip it was back at RTK FIXED about 30 s into each lap. Record a round trip if you need one.

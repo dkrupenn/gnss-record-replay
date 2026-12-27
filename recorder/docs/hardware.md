@@ -63,8 +63,8 @@ From the 12 V bus:
 
 | Load | Gets | How |
 |---|---|---|
-| GPSDO R2 | 12 V | direct |
-| Distribution amp R3 | 12 V | direct |
+| GPSDO R2 | 12 V | DC pigtail P12 |
+| Distribution amp R3 | 12 V | DC pigtail P12 |
 | GNSS antenna R4 | 5 V | buck converter P3 → bias tee R5's DC port → up the coax |
 | USB hub U4 | 20 V | step-up converter P1 → splice P5 → DC pigtail P6 |
 | USB outlet P7 | 12 V | direct; spare USB power |

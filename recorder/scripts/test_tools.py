@@ -82,9 +82,13 @@ class TestToSc8(unittest.TestCase):
             src = os.path.join(d, "a.sc16")
             with open(src, "wb") as fh:
                 fh.write(NOISE + b"xyz")
+            new = os.path.join(d, "new", "dir")
+            rc, out = tool("to_sc8.py", src, "--outdir", new)
+            self.assertEqual((rc, os.listdir(new)), (0, ["a.sc8"]), out)
             rc, out = tool("to_sc8.py", src)
             self.assertEqual(rc, 0, out)
-            self.assertEqual(sorted(os.listdir(d)), ["a.sc16", "a.sc8"])
+            self.assertEqual(sorted(os.listdir(d)),
+                             ["a.sc16", "a.sc8", "new"])
             got = np.fromfile(os.path.join(d, "a.sc8"), dtype=np.int8)
             want = (np.frombuffer(NOISE, np.int16).astype(int) + 128) >> 8
             np.testing.assert_array_equal(got, want)
@@ -127,6 +131,36 @@ class TestChainCheck(unittest.TestCase):
             self.assertFalse(chain_check.judge(chain_check.Report(), "x", "A", res, 56e6, 30))
             res["received"] = int(56e6 * 30)
             self.assertTrue(chain_check.judge(chain_check.Report(), "x", "A", res, 56e6, 30))
+
+    def test_the_second_radio_opens_only_once_the_first_streams(self):
+        fake = ("import sys, time\n"
+                "print(time.time(), flush=True); time.sleep(0.3)\n"
+                "print('Testing receive rate', flush=True); time.sleep(0.5)\n"
+                "print('Num received samples:     7', time.time())\n")
+        real, secs = chain_check.benchmark_cmd, []
+        chain_check.benchmark_cmd = lambda s, rate, d, ref: (
+            secs.append(d) or [sys.executable, "-c", fake])
+        try:
+            res = chain_check.run_benchmarks(["A", "B"], 56e6, 30, "internal")
+        finally:
+            chain_check.benchmark_cmd = real
+        opened = [float(res[s]["_raw"][0]) for s in "AB"]
+        self.assertGreater(opened[1] - opened[0], 0.29)
+        self.assertLess(opened[1], float(res["A"]["_raw"][-1].split()[-1]))
+        self.assertEqual([res[s]["received"] for s in "AB"], [7, 7])
+        self.assertEqual(secs, [30 + chain_check.OPEN_S, 30])
+
+    def test_a_radio_that_never_opened_is_not_a_bandwidth_problem(self):
+        rep, out = chain_check.Report(), io.StringIO()
+        full = {"received": int(56e6 * 30), "dropped": 0, "overruns": 0,
+                "seq_rx": 0, "timeout_rx": 0}
+        with contextlib.redirect_stdout(out):
+            chain_check.judge(rep, "unit A alone", "A", full, 56e6, 30)
+            chain_check.judge(rep, "unit A with both running", "A",
+                              {"_raw": ["claim_interface"]}, 56e6, 30)
+            chain_check.diagnose(rep, 448e6)
+        self.assertIn("nothing about the rate", out.getvalue())
+        self.assertNotIn("sharing USB bandwidth", out.getvalue())
 
 
 if __name__ == "__main__":

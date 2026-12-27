@@ -51,6 +51,7 @@ IDs match the labels in [hardware.md](hardware.md) and the diagrams. Prices are 
 | P9 | 1 | $9 | [Power cord](https://www.amazon.com/dp/B072LPBVP7) | Mains input |
 | P10 | 1 | $15.59 | [12 AWG cigarette-lighter plug cable, 10 ft](https://www.amazon.com/dp/B0B2FB7BY3) | Vehicle input |
 | P11 | 1 | $6.99 | [IEC 320 C14 panel-mount inlet](https://www.amazon.com/dp/B081C32LWG) | Mains input |
+| P12 | 2 | $11 | [5.5 × 2.1 mm male DC pigtails](https://www.amazon.com/dp/B08SJM2G52) | GPSDO and distribution amp DC plugs |
 
 ## Mounting
 
@@ -70,8 +71,8 @@ The base plate, its feet and the bias-tee plate are 3D printed; see [the STL fil
 | Radio, RF and clock | $1,675 |
 | RF cables and connectors | $197 |
 | USB chain (incl. SSD $372 and enclosure $156) | $700 |
-| Power | $167 |
+| Power | $189 |
 | Mounting | $34 |
-| **Total, excluding the laptop** | **$2,773** |
+| **Total, excluding the laptop** | **$2,795** |
 
 Not included: a laptop with two Thunderbolt 4 / USB4 ports (tested on an Apple Silicon MacBook Air).

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="ausb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <marker id="adc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .box  { fill: #f8fafc; stroke: #334155; stroke-width: 1.5; }
+      .sdr  { fill: #eef2ff; stroke: #334155; stroke-width: 1.5; }
+      .bus  { fill: #fef2f2; stroke: #b91c1c; stroke-width: 1.8; }
+      .v20b { fill: #faf5ff; stroke: #9333ea; stroke-width: 1.8; }
+      .enc  { fill: #f1f5f9; stroke: #334155; stroke-width: 2.5; }
+      .grp  { fill: none; stroke: #94a3b8; stroke-width: 1.2; stroke-dasharray: 5 4; }
+      .t    { font-size: 14px; font-weight: 600; fill: #0f172a; }
+      .s    { font-size: 11.5px; fill: #475569; }
+      .p    { font-size: 10.5px; fill: #334155; }
+      .c    { font-size: 10.5px; fill: #64748b; font-style: italic; }
+      .sec  { font-size: 12px; font-weight: 700; fill: #94a3b8; letter-spacing: 1px; }
+      .warn { font-size: 11.5px; fill: #b91c1c; font-weight: 600; }
+      .rate { font-size: 11px; fill: #7c3aed; font-weight: 600; }
+      .usb  { stroke: #7c3aed; stroke-width: 2.2; fill: none; marker-end: url(#ausb); }
+      .dc   { stroke: #dc2626; stroke-width: 2.2; fill: none; marker-end: url(#adc); }
+    </style>
+  </defs>
+  <rect width="960" height="430" fill="#ffffff"/>
+
+  <text x="20" y="28" class="t">Keep the SSD on its own laptop port.</text>
+  <text x="20" y="46" class="s">The replay reads the drive and feeds both radios at the same time. A disk on the hub would compete with them.</text>
+
+  <rect x="20" y="75" width="170" height="235" rx="8" class="box"/>
+  <text x="105.0" y="180.5" class="t" text-anchor="middle">Laptop</text>
+  <text x="105.0" y="196.5" class="s" text-anchor="middle">2 × Thunderbolt 4</text>
+  <text x="105.0" y="212.5" class="s" text-anchor="middle">(USB4) ports</text>
+  <text x="182" y="112" class="p" text-anchor="end">port 1</text>
+  <text x="182" y="272" class="p" text-anchor="end">port 2</text>
+
+  <rect x="360" y="75" width="200" height="66" rx="8" class="box"/>
+  <text x="460.0" y="96.0" class="t" text-anchor="middle">NVMe enclosure + SSD</text>
+  <text x="460.0" y="112.0" class="s" text-anchor="middle">U1 · Thunderbolt 5 enclosure</text>
+  <text x="460.0" y="128.0" class="s" text-anchor="middle">U2 · 2 TB PCIe 5.0 NVMe</text>
+  <path d="M190,108 L358,108" class="usb"/>
+  <text x="274" y="101" class="c" text-anchor="middle">U5 · USB4, 1 ft</text>
+  <text x="274" y="125" class="rate" text-anchor="middle">reads up to 448 MB/s (sc16)</text>
+
+  <rect x="360" y="200" width="200" height="136" rx="8" class="box"/>
+  <text x="430" y="256.0" class="t" text-anchor="middle">USB hub</text>
+  <text x="430" y="272.0" class="s" text-anchor="middle">U4 · Satechi TB4</text>
+  <text x="430" y="288.0" class="s" text-anchor="middle">slim hub</text>
+  <path d="M190,268 L358,268" class="usb"/>
+  <text x="274" y="261" class="c" text-anchor="middle">U6 · USB4, 6 ft</text>
+  <text x="274" y="285" class="rate" text-anchor="middle">carries 2 × 112 MB/s (sc8)</text>
+  <path d="M460,395 L460,338" class="dc"/>
+  <text x="468" y="390" class="p">20 V DC from P1 (power chain)</text>
+
+  <rect x="740" y="75" width="210" height="56" rx="8" class="sdr"/>
+  <text x="845.0" y="99.0" class="t" text-anchor="middle">B200 #1 · L1 leg</text>
+  <text x="845.0" y="115.0" class="s" text-anchor="middle">R1 · USB 3.0, bus-powered</text>
+  <path d="M560,218 L625,218 L625,103 L738,103" class="usb"/>
+  <text x="716" y="96" class="c" text-anchor="end">U3 · C to B</text>
+
+  <rect x="740" y="158" width="210" height="56" rx="8" class="sdr"/>
+  <text x="845.0" y="182.0" class="t" text-anchor="middle">B200 #2 · L2 leg</text>
+  <text x="845.0" y="198.0" class="s" text-anchor="middle">R1 · USB 3.0, bus-powered</text>
+  <path d="M560,250 L645,250 L645,186 L738,186" class="usb"/>
+  <text x="716" y="179" class="c" text-anchor="end">U3 · C to B</text>
+
+  <rect x="740" y="241" width="210" height="56" rx="8" class="box"/>
+  <text x="845.0" y="265.0" class="t" text-anchor="middle">Reference receiver</text>
+  <text x="845.0" y="281.0" class="s" text-anchor="middle">USB-C on the enclosure (E4)</text>
+  <path d="M560,282 L645,282 L645,269 L738,269" class="usb"/>
+  <text x="716" y="262" class="c" text-anchor="end">U5 · C to C</text>
+
+  <rect x="740" y="324" width="210" height="56" rx="8" class="box"/>
+  <text x="845.0" y="348.0" class="t" text-anchor="middle">Attenuator</text>
+  <text x="845.0" y="364.0" class="s" text-anchor="middle">R8 · RUDAT, Mini-B</text>
+  <path d="M560,318 L625,318 L625,352 L738,352" class="usb"/>
+  <text x="716" y="345" class="c" text-anchor="end">U7 · A to Mini-B</text>
+  <text x="553" y="222" class="p" text-anchor="end">USB-C</text>
+  <text x="553" y="254" class="p" text-anchor="end">USB-C</text>
+  <text x="553" y="286" class="p" text-anchor="end">USB-C</text>
+  <text x="553" y="322" class="p" text-anchor="end">USB-A</text>
+</svg>

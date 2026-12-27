@@ -7,13 +7,11 @@ Drive a route once and keep the recording. A receiver can then be tested against
 | Folder | What it does | State |
 |---|---|---|
 | [`recorder/`](recorder/README.md) | Records L1 and L2 to disk, with the correction stream | Works on one rig |
-| [`player/`](player/README.md) | Sends a recording back into a receiver over coax, and scores the receiver | Scripts ready, hardware re-test pending. Parts list and wiring to follow |
+| [`player/`](player/README.md) | Sends a recording back into a receiver over coax, and scores the receiver | Works on one rig |
 
 **Start with the [recorder guide](recorder/README.md):** how it works, what to buy, how to wire it, and how to make and check a capture. Then play it back with the [player](player/README.md).
 
-> **Status: works on one rig.** Two B200-class radios on macOS (Apple Silicon) with MacPorts UHD. A 30-minute static capture, replayed later, gave a centimetre-level RTK FIXED solution that held 100% of the time from the first fix on. **Linux: untested.**
->
-> **Hardware re-test pending.** The recorder's 1PPS check, start sequence and correction client, and all of the player's scripts, were reworked after that. The reworked code passes its tests against simulated radios but has not yet run on real ones.
+> **Status: works on one rig.** Two B200-class radios on macOS (Apple Silicon) with MacPorts UHD. A static capture replayed into a u-blox ZED-F9R gave a centimetre-level RTK FIXED solution. The published scripts reached it in 61–75 s in five runs out of five, and held it for the 60 s each run was scored. An earlier version held it through a full 30-minute replay. **Linux: untested.**
 
 ## Sample captures
 
@@ -21,27 +19,23 @@ Two pieces of one real drive capture are attached to the [v0.1.0 release](https:
 
 | Sample | Download | Unpacked | GPS satellites |
 |---|---|---|---|
-| `sample_10s` | 1.0 GB, one file | 2.2 GB | 10 |
 | `sample_60s` | 6.0 GB, four parts | 13.4 GB | 9 |
+| `sample_300s` | 31.1 GB, 16 parts | 67.2 GB | 9 |
 
-The 10-second sample is enough to try `iq_check.py` without any hardware:
+The 1-minute sample is enough to try `iq_check.py` without any hardware. The 5-minute one contains the same minute and is the better one to [play back](player/README.md). A cold ZED-F9R needed about 30 s to reach a position from either, which leaves the short one only half a minute of navigation.
 
-```bash
-curl -LO https://github.com/dkrupenn/gnss-record-replay/releases/download/v0.1.0/sample_10s.tar.gz
-```
-
-```bash
-tar xzf sample_10s.tar.gz
-```
+GitHub limits the size of each file, so the samples come in parts. Download all parts of one sample, then join and unpack them in one step. With the [GitHub CLI](https://cli.github.com):
 
 ```bash
-python3 recorder/scripts/iq_check.py --load sample_10s --acquire
+gh release download v0.1.0 --repo dkrupenn/gnss-record-replay --pattern 'sample_60s*'
 ```
-
-GitHub limits the size of each file, so the 1-minute sample comes in parts. Download all four, then join and unpack them in one step:
 
 ```bash
 cat sample_60s.tar.gz.part-* | tar xzf -
+```
+
+```bash
+python3 recorder/scripts/iq_check.py --load sample_60s --acquire
 ```
 
 `SHA256SUMS.txt` in the release has the checksums of the downloads.
@@ -62,8 +56,8 @@ A recording also reveals where it was made: anyone can compute the antenna's pos
 
 - [x] [Recorder](recorder/README.md): coherent dual-band capture, correction logging, capture QC
 - [x] [Player](player/README.md) scripts: coherent playback, programmable attenuator, time-aligned correction replay, receiver scoring
-- [ ] Player parts list, wiring and diagrams
-- [ ] Re-test both on real radios
+- [x] Player [parts list](player/docs/bom.md), [wiring and diagrams](player/docs/hardware.md)
+- [x] Tests on real radios
 - [ ] L5/E5a band (needs a third radio)
 - [ ] Linux test reports
 

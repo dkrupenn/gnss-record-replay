@@ -49,6 +49,7 @@ import re
 import shutil
 import subprocess
 import sys
+import threading
 import time
 
 # macOS: tell the kernel not to cache this file's pages, so a sustained-write
@@ -74,6 +75,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # stream is 56 samples a second, which a capture would notice.
 MAX_LOSS_FRAC = 1e-6
 STARTUP_OVERRUNS = 1
+OPEN_S = 8                   # time for the next radio to open and stream
 MIN_RECEIVED_FRAC = 0.95     # allows for stream start-up inside the timed window
 
 
@@ -114,6 +116,7 @@ class Report:
 
     def __init__(self):
         self.rows = []
+        self.no_result = False      # a radio test never got as far as a rate
 
     def add(self, layer, name, ok, detail):
         self.rows.append({"layer": layer, "name": name,
@@ -296,22 +299,48 @@ def benchmark_cmd(serial, rate, duration, ref):
 
 
 def run_benchmarks(serials, rate, duration, ref):
-    """Launch one benchmark_rate per radio, all at once, and collect each."""
-    procs = [(s, subprocess.Popen(benchmark_cmd(s, rate, duration, ref),
-                                  stdout=subprocess.PIPE,
-                                  stderr=subprocess.STDOUT, text=True))
-             for s in serials]
+    """Run one benchmark_rate per radio at the same time, and collect each.
+
+    Each one starts only when the radio before it is streaming. While UHD looks
+    for its radio it briefly claims every B200 it finds, so two that open at the
+    same moment can fail with a claim_interface error. The earlier ones run
+    longer, so that all of them stream together for `duration`.
+    """
+    procs = []
+    for i, s in enumerate(serials):
+        secs = duration + OPEN_S * (len(serials) - 1 - i)
+        p = subprocess.Popen(benchmark_cmd(s, rate, secs, ref),
+                             stdout=subprocess.PIPE,
+                             stderr=subprocess.STDOUT, text=True)
+        lines, streaming = [], threading.Event()
+        t = threading.Thread(target=collect, args=(p, lines, streaming))
+        t.start()
+        procs.append((s, secs, p, t, lines))
+        if i < len(serials) - 1:
+            streaming.wait(60)
     out = {}
-    for s, p in procs:
-        text, _ = p.communicate()
-        out[s] = parse_benchmark(text or "")
-        out[s]["_raw"] = (text or "").strip().splitlines()[-12:]
+    for s, secs, p, t, lines in procs:
+        t.join()
+        p.wait()
+        out[s] = parse_benchmark("".join(lines))
+        out[s]["_raw"] = "".join(lines).strip().splitlines()[-12:]
+        out[s]["_secs"] = secs
     return out
+
+
+def collect(proc, lines, streaming):
+    """Read a benchmark_rate's output; set `streaming` once samples flow."""
+    for line in proc.stdout:
+        lines.append(line)
+        if "Testing receive rate" in line:
+            streaming.set()
+    streaming.set()             # it ended, or never got that far
 
 
 def judge(rep, label, serial, res, rate, duration):
     if res.get("received") is None:
         tail = " / ".join(res.get("_raw", [])[-2:])[:90]
+        rep.no_result = True
         return rep.add(2, label, False, f"benchmark_rate gave no summary: {tail}")
     got = res["received"] or 0
     achieved = got / duration * SC16_BYTES
@@ -363,7 +392,7 @@ def layer_usb(a, rep, serials):
         res = run_benchmarks(serials, a.rate, a.duration, a.ref)
         for s in serials:
             ok &= judge(rep, f"unit {s} with both running", s, res[s],
-                        a.rate, a.duration)
+                        a.rate, res[s]["_secs"])
     return ok
 
 
@@ -467,6 +496,10 @@ def diagnose(rep, required):
     if d1 is False:
         print(f"  The capture volume cannot sustain {mb(required)} on its own.")
         print("  Nothing downstream can fix that. Faster drive, or a lower rate.")
+    elif rep.no_result:
+        print("  A radio test ended before it measured anything, so this says")
+        print("  nothing about the rate. Read its message above, check that no")
+        print("  other program has the radio open, and run this again.")
     elif alone and both is False:
         print("  Each radio is fine alone and they fail together: they are")
         print("  sharing USB bandwidth. Move one to a port on a different")

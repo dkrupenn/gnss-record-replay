@@ -6,18 +6,24 @@ Steps the attenuator from the weakest signal to the strongest while the RF
 replay loops, and reads the receiver's front end (UBX-MON-RF) and its signals
 (UBX-NAV-SIG) at each step:
 
-  magI       amplitude at the converter, 255 is full scale. From 246 up on
-             either band the converter is clipping. A receiver driven that hard
-             can stop answering until its USB is replugged, so the sweep stops
-             at the first clipping step and never goes past it.
+  AGC        the receiver's own gain, as a share of what it is with no signal.
+             It stays at 100% while the replay is weaker than the receiver's
+             own noise and falls as the level rises. A receiver driven much
+             too hard can stop answering until its USB is replugged, so the
+             sweep stops when either band reaches 80%. On the reference rig
+             the best level was at 90%, and 85% did no harm.
   C/N0       rises with the level and then flattens. Past the knee more signal
-             gains nothing and only brings clipping closer.
+             gains nothing and only brings overload closer.
   locks      satellites with carrier lock. A fix needs them on both bands.
 
 It suggests the weakest setting whose C/N0 is within 1 dB of the best on both
 bands. That is a starting point, not a verdict: it does not measure whether a
 fix holds. Confirm it with run_cmfix.sh, or rank a few settings around it with
 sweep_level.sh.
+
+MON-RF also reports an amplitude, magI. It is no use here: a ZED-F9R shows 247 of
+255 with no signal at all, because the gain rises until the noise fills the
+converter.
 
 Start the RF first, at maximum attenuation, and leave it looping:
 
@@ -41,8 +47,8 @@ import time
 
 try:
     import serial
-    from pyubx2 import (UBXReader, UBXMessage, UBX_PROTOCOL, SET_LAYER_RAM,
-                        TXN_NONE)
+    from pyubx2 import (UBXReader, UBXMessage, ERR_IGNORE, UBX_PROTOCOL,
+                        SET_LAYER_RAM, TXN_NONE)
 except ImportError as exc:
     sys.exit(f"{exc.name} required:  pip install pyubx2 pyserial")
 
@@ -50,7 +56,7 @@ import rudat
 from stop_signals import raise_on_stop
 from ublox_receiver import nav_sig
 
-CLIP_MAGI = 246
+MIN_AGC = 0.80
 KNEE_DB = 1.0
 MIN_LOCKS = 4
 
@@ -72,8 +78,8 @@ def configure(ser, iface, on):
 
 def sample(ser, seconds):
     """Read for `seconds`; per-band means, and how many messages arrived."""
-    ubr = UBXReader(ser, protfilter=UBX_PROTOCOL)
-    mag, cno, locks = {1: [], 2: []}, {1: [], 2: []}, {1: [], 2: []}
+    ubr = UBXReader(ser, protfilter=UBX_PROTOCOL, quitonerror=ERR_IGNORE)
+    agc, cno, locks = {1: [], 2: []}, {1: [], 2: []}, {1: [], 2: []}
     seen, fix = 0, None
     t_end = time.time() + seconds
     while time.time() < t_end:
@@ -88,9 +94,9 @@ def sample(ser, seconds):
         seen += 1
         if m.identity == "MON-RF":
             for b in (1, 2):
-                v = getattr(m, f"magI_{b:02d}", None)
+                v = getattr(m, f"agcCnt_{b:02d}", None)
                 if v is not None:
-                    mag[b].append(v)
+                    agc[b].append(v)
         elif m.identity == "NAV-PVT":
             fix = m.fixType
         elif m.identity == "NAV-SIG":
@@ -104,24 +110,24 @@ def sample(ser, seconds):
     def mean(v):
         return statistics.mean(v) if v else None
     return {"seen": seen, "fix": fix,
-            "mag": {b: mean(v) for b, v in mag.items()},
+            "agc": {b: mean(v) for b, v in agc.items()},
             "cno": {b: mean(v) for b, v in cno.items()},
             "locks": {b: mean(v) or 0.0 for b, v in locks.items()}}
 
 
-def clipping(row):
-    """The bands at or above the clipping threshold."""
+def too_strong(row):
+    """The bands on which the receiver has turned its gain down to MIN_AGC."""
     return [b for b in (1, 2)
-            if row["mag"][b] is not None and row["mag"][b] >= CLIP_MAGI]
+            if row["agc"][b] is not None and row["agc"][b] <= MIN_AGC]
 
 
 def suggest(rows):
     """The weakest setting on the C/N0 plateau of both bands, or None.
 
-    rows run from the weakest signal to the strongest. Settings that clip, and
-    ones without carrier lock on both bands, do not count.
+    rows run from the weakest signal to the strongest. Settings that are too
+    strong, and ones without carrier lock on both bands, do not count.
     """
-    ok = [r for r in rows if not clipping(r)
+    ok = [r for r in rows if not too_strong(r)
           and all(r["locks"][b] >= MIN_LOCKS and r["cno"][b] is not None
                   for b in (1, 2))]
     if not ok:
@@ -133,10 +139,10 @@ def suggest(rows):
 
 def no_suggestion(rows):
     """Why no setting can be suggested, as lines to print."""
-    if clipping(rows[-1]):
-        lines = [f"The converter already clips at {rows[-1]['db']:g} dB, and no "
-                 f"weaker setting had carrier lock on",
-                 "both bands. Do NOT lower the attenuation."]
+    if too_strong(rows[-1]):
+        lines = [f"{rows[-1]['db']:g} dB is already too strong, and no weaker "
+                 f"setting had carrier lock on both",
+                 "bands. Do NOT lower the attenuation."]
         if len(rows) == 1:
             return lines + ["Start from a higher setting. If there is none, "
                             "add fixed pads at the TX ports."]
@@ -154,45 +160,62 @@ def show(row):
     def f(v, spec):
         return "-".rjust(int(spec.split(".")[0])) if v is None \
             else format(v, spec + "f")
-    print(f"{row['db']:6g}  {f(row['mag'][1], '5.0')} {f(row['mag'][2], '5.0')}"
+
+    def pct(v):
+        return "    -" if v is None else f"{v:5.0%}"
+    print(f"{row['db']:6g}  {pct(row['agc'][1])} {pct(row['agc'][2])}"
           f"  {f(row['cno'][1], '6.1')} {f(row['cno'][2], '6.1')}"
           f"  {row['locks'][1]:5.1f} {row['locks'][2]:5.1f}"
-          + ("  CLIPPING on band " + " and ".join(map(str, clipping(row)))
-             if clipping(row) else ""), flush=True)
+          + ("  TOO STRONG on band " + " and ".join(map(str, too_strong(row)))
+             if too_strong(row) else ""), flush=True)
 
 
 def sweep(ser, settings, settle, dwell, warmup):
-    """Measure each setting, weakest signal first. Returns the rows.
+    """Measure each setting, weakest signal first. Returns the rows, with the
+    AGC as a share of its value at maximum attenuation.
 
     Raises RudatError when a level could not be set and RuntimeError when the
     receiver sends nothing.
     """
-    rows, acquired = [], False
-    print("    dB  magI1 magI2  C/N0 1 C/N0 2  lock1 lock2")
-    for db in settings:
-        rudat.set_level(db)
-        time.sleep(settle)
-        # What is buffered was measured at the previous setting.
-        ser.reset_input_buffer()
+    def measure():
         r = sample(ser, dwell)
         if not r["seen"]:
             raise RuntimeError(
                 "the receiver sends nothing. Check --port and --iface; if they "
                 "are right, unplug and replug its USB cable")
+        return r
+
+    def level(db):
+        rudat.set_level(db)
+        time.sleep(settle)
+        # What is buffered was measured at the previous setting.
+        ser.reset_input_buffer()
+        return measure()
+
+    def share(r):
+        r["agc"] = {b: v / rest[b] if v is not None and rest[b] else None
+                    for b, v in r["agc"].items()}
+        return r
+
+    rest = level(rudat.max_level() or settings[0])["agc"]
+    rows, acquired = [], False
+    print("    dB   AGC1  AGC2  C/N0 1 C/N0 2  lock1 lock2")
+    for db in settings:
+        r = share(level(db))
         # The first signal strong enough to track needs time to acquire, and
         # leaving too early would read as "too weak".
         t0 = time.time()
-        while not acquired and not clipping(r) and r["locks"][1] >= 1 \
+        while not acquired and not too_strong(r) and r["locks"][1] >= 1 \
                 and time.time() - t0 < warmup:
             if min(r["locks"].values()) >= MIN_LOCKS:
                 acquired = True
-                r = sample(ser, dwell)
+                r = share(measure())
                 break
-            r = sample(ser, dwell)
+            r = share(measure())
         r["db"] = db
         rows.append(r)
         show(r)
-        if clipping(r):
+        if too_strong(r):
             print("stopping: the next steps would only drive it harder")
             break
     return rows
