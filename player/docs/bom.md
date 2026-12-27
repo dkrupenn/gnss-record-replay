@@ -45,7 +45,7 @@ IDs match the labels in [hardware.md](hardware.md) and the diagrams. They are th
 |---|---|---|---|---|
 | P1 | 1 | $25 | [12 V → 20 V step-up converter, 3 A](https://www.amazon.com/dp/B0DP6PW3JN) | Hub power |
 | P2 | 1 | $30 | [110 V AC → 12 V DC power supply, 300 W](https://www.aliexpress.us/item/3256807208787904.html) | Mains input |
-| P3 | 1 | $20 | [Lever splicing connector, 2 in / 2 out](https://www.amazon.com/dp/B0CBP7WWML) | 20 V only: one on the power board, one on the main board. Check that the pack has two |
+| P3 | 1 | $20 | [Lever splicing connector, 2 in / 2 out](https://www.amazon.com/dp/B0CBP7WWML) | 20 V only: one on the power board, one on the main board. One pack covers both |
 | P4 | 2 | $13 | [Lever splicing connector, 2 in / 4 out](https://www.amazon.com/dp/B09Q1WSKZM) | 12 V only: one on the power board, one on the main board |
 | P5 | 1 | $9.48 | [5.5 × 2.5 mm male DC pigtails](https://www.amazon.com/dp/B0GH19471G) | Hub DC plug, 20 V |
 | P6 | 1 | $6.99 | [IEC 320 C14 panel-mount inlet](https://www.amazon.com/dp/B081C32LWG) | Mains input |
