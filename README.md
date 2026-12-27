@@ -1,19 +1,19 @@
 # gnss-record-replay
 
-**Record real GNSS sky with two low-cost USRP B200 radios: L1 and L2 together, plus the correction stream that was live at the same moment.**
+**Record real GNSS sky with two low-cost USRP B200 radios, L1 and L2 together with the live correction stream, and play it back into a receiver on the bench.**
 
 Drive a route once and keep the recording. A receiver can then be tested against identical conditions as many times as you like, so a firmware A/B test compares two runs on the same recording, not two drives on different days.
 
 | Folder | What it does | State |
 |---|---|---|
 | [`recorder/`](recorder/README.md) | Records L1 and L2 to disk, with the correction stream | Works on one rig |
-| [`player/`](player/README.md) | Sends a recording back into a receiver over coax | Coming next; nothing to run yet |
+| [`player/`](player/README.md) | Sends a recording back into a receiver over coax, and scores the receiver | Scripts ready, hardware re-test pending. Parts list and wiring to follow |
 
-**Start with the [recorder guide](recorder/README.md):** how it works, what to buy, how to wire it, and how to make and check a capture.
+**Start with the [recorder guide](recorder/README.md):** how it works, what to buy, how to wire it, and how to make and check a capture. Then play it back with the [player](player/README.md).
 
 > **Status: works on one rig.** Two B200-class radios on macOS (Apple Silicon) with MacPorts UHD. A 30-minute static capture, replayed later, gave a centimetre-level RTK FIXED solution that held 100% of the time from the first fix on. **Linux: untested.**
 >
-> **Hardware re-test pending.** The 1PPS check, the start sequence and the correction client were reworked after that capture. The reworked code passes its tests against simulated radios but has not yet run on real ones.
+> **Hardware re-test pending.** The recorder's 1PPS check, start sequence and correction client, and all of the player's scripts, were reworked after that. The reworked code passes its tests against simulated radios but has not yet run on real ones.
 
 ## Sample captures
 
@@ -56,12 +56,14 @@ Receiving and recording GNSS signals is legal in most places. Correction streams
 
 A recording also reveals where it was made: anyone can compute the antenna's position from the samples.
 
-**Never transmit a recording over the air.** Re-radiating GNSS signals, even at low power, can disrupt every receiver nearby, aircraft included, and is illegal almost everywhere. The player will replay into a receiver **over coax only**.
+**Never transmit a recording over the air.** Re-radiating GNSS signals, even at low power, can disrupt every receiver nearby, aircraft included, and is illegal almost everywhere. Use the player **over coax only**.
 
 ## Roadmap
 
 - [x] [Recorder](recorder/README.md): coherent dual-band capture, correction logging, capture QC
-- [ ] [Player](player/README.md): coherent playback, programmable attenuator, time-aligned correction replay, receiver scoring
+- [x] [Player](player/README.md) scripts: coherent playback, programmable attenuator, time-aligned correction replay, receiver scoring
+- [ ] Player parts list, wiring and diagrams
+- [ ] Re-test both on real radios
 - [ ] L5/E5a band (needs a third radio)
 - [ ] Linux test reports
 

@@ -64,7 +64,7 @@ NFRAMES = 1024
 LEG = ("L1", "L2")
 
 
-def open_locked_aligned(serials, mcr, attempts=4):
+def open_locked_aligned(serials, mcr, attempts=4, extra_args=""):
     """Open both radios, confirm lock, and align them -- retrying from scratch.
 
     A one-tick PPS split is NOT a cabling fault and cannot be re-armed away.
@@ -81,7 +81,7 @@ def open_locked_aligned(serials, mcr, attempts=4):
     in 10,000 runs.
     """
     for attempt in range(1, attempts + 1):
-        usrps, ser = open_usrps(serials, mcr)
+        usrps, ser = open_usrps(serials, mcr, extra_args)
         if not check_locks(usrps):
             sys.exit("FATAL: external reference not locked on both units.")
         if align_time(usrps, fatal=(attempt == attempts)):
@@ -149,7 +149,9 @@ def parse_list(s, cast=float, n=2):
 # established at the application level via a shared external 10 MHz + PPS
 # (from a GPSDO through a distribution amplifier) rather than via one
 # combined UHD session.
-def open_usrps(serials, mcr):
+def open_usrps(serials, mcr, extra_args=""):
+    """Open both radios. extra_args is appended to each unit's device args;
+    the player uses it to size the transmit buffers."""
     s = serials.split(",")
     if len(s) != 2:
         sys.exit("--serials needs exactly two comma-separated serials (L1,L2)")
@@ -176,7 +178,7 @@ def open_usrps(serials, mcr):
         # So 1024 it is, and it is worth taking: it doubles the tolerance from
         # 37 ms to 75 ms at 56 Msps sc16 (verified 56.00 Msps, 0 overflows).
         args = (f"serial={serial},master_clock_rate={mcr:g},"
-                f"recv_frame_size=16360,num_recv_frames={NFRAMES}")
+                f"recv_frame_size=16360,num_recv_frames={NFRAMES}{extra_args}")
         print(f"[dev] opening MultiUSRP({args})")
         u = uhd.usrp.MultiUSRP(args)
         if u.get_num_mboards() != 1:

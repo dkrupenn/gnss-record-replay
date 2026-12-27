@@ -135,7 +135,7 @@ def radios(*batches):
     """Each open of the pair hands out the next batch."""
     it = iter(batches)
     old, old_sleep = rec.open_usrps, rec.time.sleep
-    rec.open_usrps = lambda s, m: (list(next(it)), s.split(","))
+    rec.open_usrps = lambda s, m, extra="": (list(next(it)), s.split(","))
     rec.time.sleep = lambda s: old_sleep(min(s, 0.075))   # 1.5 PPS periods
     try:
         with contextlib.redirect_stdout(io.StringIO()) as out:
