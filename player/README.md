@@ -1,6 +1,6 @@
 # Player
 
-Sends a recording back into a GNSS receiver over coax: L1 and L2 from two USRP B200-class radios on one clock, with each correction message sent at the offset it originally arrived at. Then it scores how well the receiver did. Part of [gnss-record-replay](../README.md).
+Sends a recording back into a GNSS receiver over coax: L1 and L2 from two USRP B200-class radios on one clock, with each correction message sent at the offset it originally arrived at. Then it scores how well the receiver did. Part of [gps-recorder-player](../README.md).
 
 > **Over coax only.** Never connect an antenna to a transmitting radio. Re-radiating GNSS signals can disrupt every receiver nearby, aircraft included, and is illegal almost everywhere.
 

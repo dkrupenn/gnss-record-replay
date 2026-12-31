@@ -1,4 +1,4 @@
-# gnss-record-replay
+# gps-recorder-player
 
 **Record real GNSS sky with two low-cost USRP B200 radios, L1 and L2 together with the live correction stream, and play it back into a receiver on the bench.**
 
@@ -15,7 +15,7 @@ Drive a route once and keep the recording. A receiver can then be tested against
 
 ## Sample captures
 
-Two pieces of one real drive capture are attached to the [v0.1.0 release](https://github.com/dkrupenn/gnss-record-replay/releases/tag/v0.1.0). Both were recorded from a car at highway speed on 10 September 2026, with both legs at 56 Msps, converted to sc8.
+Two pieces of one real drive capture are attached to the [v0.1.0 release](https://github.com/dkrupenn/gps-recorder-player/releases/tag/v0.1.0). Both were recorded from a car at highway speed on 10 September 2026, with both legs at 56 Msps, converted to sc8.
 
 | Sample | Download | Unpacked | GPS satellites |
 |---|---|---|---|
@@ -27,7 +27,7 @@ The 1-minute sample is enough to try `iq_check.py` without any hardware. The 5-m
 GitHub limits the size of each file, so the samples come in parts. Download all parts of one sample, then join and unpack them in one step. With the [GitHub CLI](https://cli.github.com):
 
 ```bash
-gh release download v0.1.0 --repo dkrupenn/gnss-record-replay --pattern 'sample_60s*'
+gh release download v0.1.0 --repo dkrupenn/gps-recorder-player --pattern 'sample_60s*'
 ```
 
 ```bash

@@ -1,6 +1,6 @@
 # Recorder
 
-Records GNSS L1 and L2 together with two USRP B200-class radios on one clock, plus the correction stream that was live at the same moment. Part of [gnss-record-replay](../README.md).
+Records GNSS L1 and L2 together with two USRP B200-class radios on one clock, plus the correction stream that was live at the same moment. Part of [gps-recorder-player](../README.md).
 
 > **Status: works on one rig.** Two B200-class radios on macOS (Apple Silicon) with MacPorts UHD. A 30-minute static capture, replayed later, gave a centimetre-level RTK FIXED solution that held 100% of the time from the first fix on. **Linux: untested.**
 >
