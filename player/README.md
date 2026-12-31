@@ -32,6 +32,16 @@ Each radio transmits one band through a 30 dB pad. A combiner joins the bands, a
 - [hardware/3d-print](hardware/3d-print/README.md): STL files for the two boards, the radio braces and the feet.
 - [docs/bom.md](docs/bom.md): every part, with links and prices. About **$3,500** including a 2 TB SSD and the reference receiver, not counting the laptop. The recorder's radios, clock, SSD and hub do both jobs.
 
+### Photos
+
+Click a photo for the full-size version.
+
+| | |
+|---|---|
+| [![Main board, with the reference receiver's box on top](photos/small/IMG_2708.jpg)](photos/IMG_2708.jpeg)<br>Main board, with the reference receiver's box on top | [![Main board from the radio side](photos/small/IMG_2709.jpg)](photos/IMG_2709.jpeg)<br>Main board from the radio side |
+| [![RF side: pads, combiner, attenuator and splitter](photos/small/IMG_2711.jpg)](photos/IMG_2711.jpeg)<br>RF side: pads, combiner, attenuator and splitter | [![10 MHz and 1PPS cables, close up](photos/small/IMG_2710.jpg)](photos/IMG_2710.jpeg)<br>10 MHz and 1PPS cables, close up |
+| [![Inside the reference receiver's box](photos/small/IMG_2706.jpg)](photos/IMG_2706.jpeg)<br>Inside the reference receiver's box | [![Power board](photos/small/IMG_2712.jpg)](photos/IMG_2712.jpeg)<br>Power board |
+
 **Building less than this?** The programmable attenuator (a Mini-Circuits RUDAT or RCDAT) is optional, but without it you set the level by swapping pads. With one receiver you need neither the second splitter nor the box. Always keep a DC block in front of a receiver that puts antenna power on its RF input. Most do.
 
 ## Software

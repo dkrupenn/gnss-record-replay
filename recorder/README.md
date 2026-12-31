@@ -48,6 +48,17 @@ One multi-band antenna feeds both radios through a bias tee and a splitter. A GP
 - [docs/bom.md](docs/bom.md): every part, with links and prices. About **$2,800** including a 2 TB SSD, not counting the laptop.
 - [hardware/3d-print](hardware/3d-print/README.md): STL files for the base plate, its feet, the radio braces and the bias-tee plate.
 
+### Photos
+
+Click a photo for the full-size version.
+
+| | |
+|---|---|
+| [![Power input side, with the bias tee and splitter in front](photos/small/IMG_2699.jpg)](photos/IMG_2699.jpeg)<br>Power input side, with the bias tee and splitter in front | [![Radio inputs, bias tee and splitter](photos/small/IMG_2700.jpg)](photos/IMG_2700.jpeg)<br>Radio inputs, bias tee and splitter |
+| [![Clock side: radios, distribution amplifier and GPSDO](photos/small/IMG_2701.jpg)](photos/IMG_2701.jpeg)<br>Clock side: radios, distribution amplifier and GPSDO | [![Clock side and the power wiring](photos/small/IMG_2702.jpg)](photos/IMG_2702.jpeg)<br>Clock side and the power wiring |
+| [![From above, clock side at the bottom](photos/small/IMG_2703.jpg)](photos/IMG_2703.jpeg)<br>From above, clock side at the bottom | [![From above, radio inputs at the bottom](photos/small/IMG_2704.jpg)](photos/IMG_2704.jpeg)<br>From above, radio inputs at the bottom |
+| [![10 MHz and 1PPS cables, close up](photos/small/IMG_2705.jpg)](photos/IMG_2705.jpeg)<br>10 MHz and 1PPS cables, close up |  |
+
 **Keep the SSD off the radio hub.** Two legs at 56 Msps sc16 need 448 MB/s, about half of what a USB 3.2 hub delivers in practice. A disk on the same hub competes with the radios. A radio that loses its turn drops samples, and the recorder zero-fills them so timing stays correct, but that data is gone.
 
 ## Software

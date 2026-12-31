@@ -9,6 +9,10 @@ Drive a route once and keep the recording. A receiver can then be tested against
 | [`recorder/`](recorder/README.md) | Records L1 and L2 to disk, with the correction stream | Works on one rig |
 | [`player/`](player/README.md) | Sends a recording back into a receiver over coax, and scores the receiver | Works on one rig |
 
+| Recorder | Player |
+|---|---|
+| [![The recorder](recorder/photos/small/IMG_2699.jpg)](recorder/README.md#photos) | [![The player](player/photos/small/IMG_2708.jpg)](player/README.md#photos) |
+
 **Start with the [recorder guide](recorder/README.md):** how it works, what to buy, how to wire it, and how to make and check a capture. Then play it back with the [player](player/README.md).
 
 > **Status: works on one rig.** Two B200-class radios on macOS (Apple Silicon) with MacPorts UHD. A static capture replayed into a u-blox ZED-F9R gave a centimetre-level RTK FIXED solution. The published scripts reached it in 61–75 s in five runs out of five, and held it for the 60 s each run was scored. An earlier version held it through a full 30-minute replay. **Linux: untested.**
